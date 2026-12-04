@@ -1,0 +1,59 @@
+opencode-lab
+Copyright (c) 2026 HuiqingTan <thq0201@163.com>
+
+Maintainer: HuiqingTan <thq0201@163.com>
+
+This project is distributed under the MIT License. See LICENSE for the full
+text that applies to this repository's own code and documentation.
+
+This repository was written as a teaching lab. Its layout and several examples
+were informed by the projects below. Each is MIT-licensed, and the copyright
+notices are reproduced here as required by that license.
+
+--------------------------------------------------------------------------
+1. @unfrgivn/opencode-config
+   https://github.com/unfrgivn/opencode-config
+
+   MIT License
+   Copyright (c) 2026 unfrgivn
+
+   Referenced for the bundled-asset layout (agents / commands / skills / mcp /
+   runtime plugins) and for how a V2 plugin injects those assets.
+
+2. opencode-primer
+   https://github.com/wesammustafa/opencode-primer
+
+   MIT License
+   Copyright (c) 2026 OpenCode Everything You Need to Know
+
+   Referenced for plugin hook examples. .opencode/plugins/audit-log.js and
+   .opencode/plugins/protect-secrets.js may contain portions adapted from its
+   examples and are used here under the same MIT terms.
+--------------------------------------------------------------------------
+
+MIT License terms applicable to the two projects above:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------
+Host application
+
+OpenCode (https://github.com/sst/opencode) is a separate MIT-licensed project.
+This repository only contains configuration and examples for it; it does not
+include or redistribute OpenCode itself.

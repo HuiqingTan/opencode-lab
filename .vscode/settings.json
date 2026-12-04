@@ -1,0 +1,24 @@
+{
+    // Allow VS Code's JSON language service to download the $schema declared in
+    // opencode.json; otherwise it refuses to load the file with
+    // "Location https://opencode.ai/config.json is not trusted."
+    // 允许下载 opencode.json 的 $schema，否则 JSON 语言服务会拒绝加载：
+    // "位置 https://opencode.ai/config.json 不受信任。"
+    //
+    // This setting does not merge incrementally, so VS Code's defaults are listed too.
+    // 该设置不是增量合并的，所以把 VS Code 的默认值一并列出。
+    "json.schemaDownload.trustedDomains": {
+        "https://schemastore.azurewebsites.net/": true,
+        "https://raw.githubusercontent.com/microsoft/vscode/": true,
+        "https://raw.githubusercontent.com/devcontainers/spec/": true,
+        "https://www.schemastore.org/": true,
+        "https://json.schemastore.org/": true,
+        "https://spec.openapis.org/": true,
+        "https://json-schema.org/": true,
+        "https://developer.microsoft.com/json-schemas/": true,
+        "https://opencode.ai/": true,
+        // opencode.ai's schema $refs this host.
+        // opencode.ai 的 schema 会 $ref 到这里
+        "https://models.dev/": true
+    }
+}
