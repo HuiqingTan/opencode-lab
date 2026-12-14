@@ -159,6 +159,10 @@ opencode-lab/
 ├─ NOTICE                         # 参考项目的版权与许可声明
 ├─ README.md                      # 英文说明（默认展示）
 ├─ README.zh-CN.md                # 中文说明（本文件）
+├─ rag/                           # RAG 样例：本地 BM25 -> HTTP API
+│  ├─ retriever.py                # 检索，只用标准库
+│  ├─ ask.py                      # 提问并打印回答
+│  └─ kb/                         # 知识库（5 篇 Markdown）
 └─ .opencode/
    ├─ agents/
    │  ├─ reviewer.md              # 只读代码审查员（mode: all）
@@ -238,6 +242,17 @@ python .opencode/mcp/python_lab_server.py
 - `protect-secrets.js`：`ctx.permission.hook("evaluate")`，在读取/编辑/执行前拦下 `.env`、`secrets/`、`id_rsa`、`.npmrc` 等敏感路径。它把 `\` 归一成 `/`，否则在 Windows 上会整体失效。
 
 插件 `setup()` 抛错会被 OpenCode 整体禁用（日志里是 `disabled plugin after transform failure`）。改插件时先小改、看日志，再继续加逻辑。
+
+## RAG 样例
+
+`rag/` 演示的是反方向：不在 TUI 里敲键盘，而是用脚本驱动 OpenCode。本地 Markdown 用 BM25 检索（只用标准库），命中的块拼成 prompt 上下文，回答通过 TUI 自己也在用的 v2 HTTP API 返回。
+
+```bash
+cd rag
+python ask.py "reviewer 的 mode 为什么是 all"
+```
+
+运行后先打印命中的块，再在空闲端口起一个临时 `opencode serve`，提问、打印回答，最后删除会话并关掉 server。检索可以单独验证：`python retriever.py "..."`，完全不调用模型。细节见 [rag/README.zh-CN.md](rag/README.zh-CN.md)。
 
 ## 安全说明
 

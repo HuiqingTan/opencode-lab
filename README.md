@@ -160,6 +160,10 @@ opencode-lab/
 ├─ NOTICE                         # copyright and license notices for referenced projects
 ├─ README.md                      # English (this file)
 ├─ README.zh-CN.md                # Chinese
+├─ rag/                           # RAG demo: local BM25 -> HTTP API
+│  ├─ retriever.py                # retrieval, standard library only
+│  ├─ ask.py                      # ask opencode and print the answer
+│  └─ kb/                         # knowledge base (5 Markdown notes)
 └─ .opencode/
    ├─ agents/
    │  ├─ reviewer.md              # read-only code reviewer (mode: all)
@@ -239,6 +243,17 @@ All three are v2 local plugins: `.opencode/plugins/*.js`, default export `{ id, 
 - `protect-secrets.js`: `ctx.permission.hook("evaluate")` blocks sensitive paths such as `.env`, `secrets/`, `id_rsa`, `.npmrc` before read/edit/execute. It normalizes `\` to `/`; without that it would silently fail on Windows.
 
 If `setup()` throws, OpenCode disables the whole plugin (the log says `disabled plugin after transform failure`). Change plugins in small steps and watch the log.
+
+## RAG demo
+
+`rag/` shows the other direction: driving OpenCode from a script instead of typing in the TUI. Local Markdown is retrieved with BM25 (standard library only), the top chunks become the prompt context, and the answer comes back through the same v2 HTTP API the TUI uses.
+
+```bash
+cd rag
+python ask.py "reviewer 的 mode 为什么是 all"
+```
+
+It prints which chunks matched, starts a throwaway `opencode serve` on a free port, asks, prints the answer, then deletes the session and stops the server. Retrieval can be checked on its own with `python retriever.py "..."`, no model call involved. Details: [rag/README.md](rag/README.md).
 
 ## Security notes
 
