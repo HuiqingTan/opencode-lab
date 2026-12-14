@@ -12,6 +12,13 @@
           "python",
           ".opencode/mcp/python_lab_server.py"
         ]
+      },
+      "rag-kb": {
+        "type": "local",
+        "command": [
+          "python",
+          "rag/rag_server.py"
+        ]
       }
     }
   },

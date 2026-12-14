@@ -33,6 +33,28 @@ Retrieval can be debugged on its own, without any model call:
 python retriever.py "commit-style 什么时候加载"
 ```
 
+## From inside OpenCode
+
+The same retriever is also an MCP tool, so you can ask without leaving the TUI:
+
+```
+/ask why is reviewer mode all
+```
+
+Three pieces, each with one job:
+
+| Piece | File | Job |
+| --- | --- | --- |
+| Command | `.opencode/commands/ask.md` | entrance only — `agent: rag-answer`, body `$ARGUMENTS` |
+| Agent | `.opencode/agents/rag-answer.md` | rules — call `rag_search` first, answer from snippets only, cite sources; `edit` and `shell` denied |
+| MCP tool | `rag/rag_server.py` | the retrieval itself — `kb` path hard-coded, `query` treated as text, output truncated |
+
+`opencode mcp list` should show `rag-kb connected`. The tool is `rag_search`,
+returning `[source] score=...` blocks. The index is rebuilt whenever a kb file
+changes, so editing the knowledge base needs no restart.
+
+`/ask.cn` does the same through `rag-answer.cn`.
+
 ## What happens on each run
 
 1. **Retrieve** — top-k chunks are printed with their BM25 score and source anchor (`file.md#heading`).

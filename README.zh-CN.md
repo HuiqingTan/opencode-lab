@@ -161,6 +161,7 @@ opencode-lab/
 ├─ README.zh-CN.md                # 中文说明（本文件）
 ├─ rag/                           # RAG 样例：本地 BM25 -> HTTP API
 │  ├─ retriever.py                # 检索，只用标准库
+│  ├─ rag_server.py               # MCP 服务，暴露 rag_search
 │  ├─ ask.py                      # 提问并打印回答
 │  └─ kb/                         # 知识库（5 篇 Markdown）
 └─ .opencode/
@@ -168,12 +169,16 @@ opencode-lab/
    │  ├─ reviewer.md              # 只读代码审查员（mode: all）
    │  ├─ reviewer.cn.md           # 同上的中文版
    │  ├─ quick-answer.md          # 只读问答员（subagent）
-   │  └─ quick-answer.cn.md       # 同上的中文版
+   │  ├─ quick-answer.cn.md       # 同上的中文版
+   │  ├─ rag-answer.md            # RAG 问答 agent：必须先调 rag_search，无 shell 权限
+   │  └─ rag-answer.cn.md         # 同上的中文版
    ├─ commands/
    │  ├─ hello.md                 # /hello <name>
    │  ├─ hello.cn.md              # 中文版，同时注册为 /hello.cn
    │  ├─ review.md                # /review <path> → 交给 reviewer 子会话
-   │  └─ review.cn.md             # 中文版，同时注册为 /review.cn
+   │  ├─ review.cn.md             # 中文版，同时注册为 /review.cn
+   │  ├─ ask.md                  # /ask <问题>，路由到 rag-answer
+   │  └─ ask.cn.md               # 中文版，路由到 rag-answer.cn
    ├─ skills/
    │  ├─ commit-style/SKILL.md    # @commit-style 提交信息规范（英文）
    │  └─ commit-style-cn/SKILL.md # @commit-style-cn 中文版
@@ -215,6 +220,7 @@ opencode-lab/
 | --- | --- | --- |
 | `context7` | remote | `https://mcp.context7.com/mcp` |
 | `python-lab` | local | `python .opencode/mcp/python_lab_server.py` |
+| `rag-kb` | local | `python rag/rag_server.py` |
 
 三个系统用同一条命令：解释器都叫 `python`，路径用正斜杠（Windows 的 Node/Python 都认），所以配置里不出现盘符、不出现反斜杠，换机器不用改。
 
@@ -253,6 +259,8 @@ python ask.py "reviewer 的 mode 为什么是 all"
 ```
 
 运行后先打印命中的块，再在空闲端口起一个临时 `opencode serve`，提问、打印回答，最后删除会话并关掉 server。检索可以单独验证：`python retriever.py "..."`，完全不调用模型。细节见 [rag/README.zh-CN.md](rag/README.zh-CN.md)。
+
+同一套检索器也包成了 MCP 工具，可以直接在 TUI 里问：`/ask reviewer 的 mode 为什么是 all`，它会切到 `rag-answer` agent，这个 agent 必须先调 `rag_search` 才允许作答，且没有 shell 权限。命令只负责路由，规则在 agent，检索在 MCP server。
 
 ## 安全说明
 

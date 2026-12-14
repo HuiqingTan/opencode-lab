@@ -162,6 +162,7 @@ opencode-lab/
 ├─ README.zh-CN.md                # Chinese
 ├─ rag/                           # RAG demo: local BM25 -> HTTP API
 │  ├─ retriever.py                # retrieval, standard library only
+│  ├─ rag_server.py               # MCP server exposing rag_search
 │  ├─ ask.py                      # ask opencode and print the answer
 │  └─ kb/                         # knowledge base (5 Markdown notes)
 └─ .opencode/
@@ -169,12 +170,16 @@ opencode-lab/
    │  ├─ reviewer.md              # read-only code reviewer (mode: all)
    │  ├─ reviewer.cn.md           # Chinese version of the same agent
    │  ├─ quick-answer.md          # read-only Q&A agent (subagent)
-   │  └─ quick-answer.cn.md       # Chinese version of the same agent
+   │  ├─ quick-answer.cn.md       # Chinese version of the same agent
+   │  ├─ rag-answer.md            # RAG Q&A agent: must call rag_search first, no shell
+   │  └─ rag-answer.cn.md         # Chinese version of the same agent
    ├─ commands/
    │  ├─ hello.md                 # /hello <name>
    │  ├─ hello.cn.md              # Chinese version, also registered as /hello.cn
    │  ├─ review.md                # /review <path> -> hand off to the reviewer child session
-   │  └─ review.cn.md             # Chinese version, also registered as /review.cn
+   │  ├─ review.cn.md             # Chinese version, also registered as /review.cn
+   │  ├─ ask.md                   # /ask <question> -> routes to the rag-answer agent
+   │  └─ ask.cn.md                # Chinese version, routes to rag-answer.cn
    ├─ skills/
    │  ├─ commit-style/SKILL.md    # @commit-style commit message convention (English)
    │  └─ commit-style-cn/SKILL.md # @commit-style-cn, Chinese version
@@ -216,6 +221,7 @@ The directory name `commit-style` is the skill ID. Trigger it explicitly with `@
 | --- | --- | --- |
 | `context7` | remote | `https://mcp.context7.com/mcp` |
 | `python-lab` | local | `python .opencode/mcp/python_lab_server.py` |
+| `rag-kb` | local | `python rag/rag_server.py` |
 
 The same command works on all three platforms: the interpreter is always `python`, and the path uses forward slashes (Windows accepts them too), so the config has no drive letter and no backslashes and needs no edit when you switch machines.
 
@@ -254,6 +260,8 @@ python ask.py "reviewer 的 mode 为什么是 all"
 ```
 
 It prints which chunks matched, starts a throwaway `opencode serve` on a free port, asks, prints the answer, then deletes the session and stops the server. Retrieval can be checked on its own with `python retriever.py "..."`, no model call involved. Details: [rag/README.md](rag/README.md).
+
+The same retriever is also an MCP tool, so you can ask from inside the TUI: `/ask why is reviewer mode all` switches to the `rag-answer` agent, which must call `rag_search` before answering and is not allowed to run shell commands. The command only routes; the agent holds the rules; the MCP server does the retrieval.
 
 ## Security notes
 
